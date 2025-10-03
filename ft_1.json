@@ -1,0 +1,502 @@
+[
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(not(a),and(a,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = AND()\n        gate2 = XNOR()\n    }\n    connections {\n        a -> gate0.in[0]\n        a -> gate1.in[0]\n        c -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(xnor(a,not(a)),xnor(not(c),c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = XNOR()\n        gate2 = NOT()\n        gate3 = XNOR()\n        gate4 = XOR()\n    }\n    connections {\n        a -> gate0.in[0]\n        a -> gate1.in[0]\n        gate0.out -> gate1.in[1]\n        c -> gate2.in[0]\n        gate2.out -> gate3.in[0]\n        c -> gate3.in[1]\n        gate1.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(nand(b,b),and(not(c),c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c }\n    outputs { result }\n    gates {\n        gate0 = NAND()\n        gate1 = NOT()\n        gate2 = AND()\n        gate3 = XNOR()\n    }\n    connections {\n        b -> gate0.in[0]\n        b -> gate0.in[1]\n        c -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        c -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(or(not(b),not(b)),xor(b,not(c)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = OR()\n        gate3 = NOT()\n        gate4 = XOR()\n        gate5 = AND()\n    }\n    connections {\n        b -> gate0.in[0]\n        b -> gate1.in[0]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        c -> gate3.in[0]\n        b -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate2.out -> gate5.in[0]\n        gate4.out -> gate5.in[1]\n        gate5.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(nand(not(c),not(c)),and(a,d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = NAND()\n        gate3 = AND()\n        gate4 = NAND()\n    }\n    connections {\n        c -> gate0.in[0]\n        c -> gate1.in[0]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        a -> gate3.in[0]\n        d -> gate3.in[1]\n        gate2.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(or(d,a),and(not(b),c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c, d }\n    outputs { result }\n    gates {\n        gate0 = OR()\n        gate1 = NOT()\n        gate2 = AND()\n        gate3 = OR()\n    }\n    connections {\n        d -> gate0.in[0]\n        a -> gate0.in[1]\n        b -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        c -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(xor(b,not(c)),xnor(a,d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = XOR()\n        gate2 = XNOR()\n        gate3 = XOR()\n    }\n    connections {\n        c -> gate0.in[0]\n        b -> gate1.in[0]\n        gate0.out -> gate1.in[1]\n        a -> gate2.in[0]\n        d -> gate2.in[1]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(not(b),nand(not(c),not(d)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = NOT()\n        gate3 = NAND()\n        gate4 = AND()\n    }\n    connections {\n        b -> gate0.in[0]\n        c -> gate1.in[0]\n        d -> gate2.in[0]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate0.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(not(b),xnor(c,not(a)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = XNOR()\n        gate3 = XNOR()\n    }\n    connections {\n        b -> gate0.in[0]\n        a -> gate1.in[0]\n        c -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(xnor(d,not(a)),and(d,not(a)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = XNOR()\n        gate2 = NOT()\n        gate3 = AND()\n        gate4 = XOR()\n    }\n    connections {\n        a -> gate0.in[0]\n        d -> gate1.in[0]\n        gate0.out -> gate1.in[1]\n        a -> gate2.in[0]\n        d -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate1.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(not(d),not(c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = XNOR()\n    }\n    connections {\n        d -> gate0.in[0]\n        c -> gate1.in[0]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(xnor(not(not(b)),not(b)),or(b,d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = NOT()\n        gate3 = XNOR()\n        gate4 = OR()\n        gate5 = XOR()\n    }\n    connections {\n        b -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        b -> gate2.in[0]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        b -> gate4.in[0]\n        d -> gate4.in[1]\n        gate3.out -> gate5.in[0]\n        gate4.out -> gate5.in[1]\n        gate5.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(xor(b,a),nand(not(a),b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b }\n    outputs { result }\n    gates {\n        gate0 = XOR()\n        gate1 = NOT()\n        gate2 = NAND()\n        gate3 = XNOR()\n    }\n    connections {\n        b -> gate0.in[0]\n        a -> gate0.in[1]\n        a -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        b -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(xnor(a,c),or(not(a),d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c, d }\n    outputs { result }\n    gates {\n        gate0 = XNOR()\n        gate1 = NOT()\n        gate2 = OR()\n        gate3 = XOR()\n    }\n    connections {\n        a -> gate0.in[0]\n        c -> gate0.in[1]\n        a -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        d -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(not(not(d)),xor(not(c),a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = NOT()\n        gate3 = XOR()\n        gate4 = XNOR()\n    }\n    connections {\n        d -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        c -> gate2.in[0]\n        gate2.out -> gate3.in[0]\n        a -> gate3.in[1]\n        gate1.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(nand(c,b),xnor(a,a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c }\n    outputs { result }\n    gates {\n        gate0 = NAND()\n        gate1 = XNOR()\n        gate2 = XNOR()\n    }\n    connections {\n        c -> gate0.in[0]\n        b -> gate0.in[1]\n        a -> gate1.in[0]\n        a -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(or(c,not(a)),and(not(a),d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = OR()\n        gate2 = NOT()\n        gate3 = AND()\n        gate4 = XNOR()\n    }\n    connections {\n        a -> gate0.in[0]\n        c -> gate1.in[0]\n        gate0.out -> gate1.in[1]\n        a -> gate2.in[0]\n        gate2.out -> gate3.in[0]\n        d -> gate3.in[1]\n        gate1.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(xor(d,c),xnor(c,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { c, d }\n    outputs { result }\n    gates {\n        gate0 = XOR()\n        gate1 = XNOR()\n        gate2 = XNOR()\n    }\n    connections {\n        d -> gate0.in[0]\n        c -> gate0.in[1]\n        c -> gate1.in[0]\n        c -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(or(d,c),or(d,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { c, d }\n    outputs { result }\n    gates {\n        gate0 = OR()\n        gate1 = OR()\n        gate2 = XOR()\n    }\n    connections {\n        d -> gate0.in[0]\n        c -> gate0.in[1]\n        d -> gate1.in[0]\n        c -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(not(b),xnor(b,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = XNOR()\n        gate2 = AND()\n    }\n    connections {\n        b -> gate0.in[0]\n        b -> gate1.in[0]\n        c -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(xor(b,b),xor(a,not(a)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b }\n    outputs { result }\n    gates {\n        gate0 = XOR()\n        gate1 = NOT()\n        gate2 = XOR()\n        gate3 = NAND()\n    }\n    connections {\n        b -> gate0.in[0]\n        b -> gate0.in[1]\n        a -> gate1.in[0]\n        a -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(and(c,b),xor(d,b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c, d }\n    outputs { result }\n    gates {\n        gate0 = AND()\n        gate1 = XOR()\n        gate2 = AND()\n    }\n    connections {\n        c -> gate0.in[0]\n        b -> gate0.in[1]\n        d -> gate1.in[0]\n        b -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(xnor(b,a),not(not(a)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b }\n    outputs { result }\n    gates {\n        gate0 = XNOR()\n        gate1 = NOT()\n        gate2 = NOT()\n        gate3 = NAND()\n    }\n    connections {\n        b -> gate0.in[0]\n        a -> gate0.in[1]\n        a -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(nand(c,c),xor(b,not(b)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c }\n    outputs { result }\n    gates {\n        gate0 = NAND()\n        gate1 = NOT()\n        gate2 = XOR()\n        gate3 = XNOR()\n    }\n    connections {\n        c -> gate0.in[0]\n        c -> gate0.in[1]\n        b -> gate1.in[0]\n        b -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(xor(a,not(b)),xor(d,a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = XOR()\n        gate2 = XOR()\n        gate3 = NAND()\n    }\n    connections {\n        b -> gate0.in[0]\n        a -> gate1.in[0]\n        gate0.out -> gate1.in[1]\n        d -> gate2.in[0]\n        a -> gate2.in[1]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(not(d),xnor(b,d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = XNOR()\n        gate2 = XOR()\n    }\n    connections {\n        d -> gate0.in[0]\n        b -> gate1.in[0]\n        d -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(xnor(c,b),not(a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c }\n    outputs { result }\n    gates {\n        gate0 = XNOR()\n        gate1 = NOT()\n        gate2 = AND()\n    }\n    connections {\n        c -> gate0.in[0]\n        b -> gate0.in[1]\n        a -> gate1.in[0]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(or(d,d),not(c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { c, d }\n    outputs { result }\n    gates {\n        gate0 = OR()\n        gate1 = NOT()\n        gate2 = NAND()\n    }\n    connections {\n        d -> gate0.in[0]\n        d -> gate0.in[1]\n        c -> gate1.in[0]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(nand(b,b),xor(c,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c }\n    outputs { result }\n    gates {\n        gate0 = NAND()\n        gate1 = XOR()\n        gate2 = OR()\n    }\n    connections {\n        b -> gate0.in[0]\n        b -> gate0.in[1]\n        c -> gate1.in[0]\n        c -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(not(a),or(a,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = OR()\n        gate2 = OR()\n    }\n    connections {\n        a -> gate0.in[0]\n        a -> gate1.in[0]\n        c -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(not(not(a)),or(not(not(c)),b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = NOT()\n        gate3 = NOT()\n        gate4 = OR()\n        gate5 = OR()\n    }\n    connections {\n        a -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        c -> gate2.in[0]\n        gate2.out -> gate3.in[0]\n        gate3.out -> gate4.in[0]\n        b -> gate4.in[1]\n        gate1.out -> gate5.in[0]\n        gate4.out -> gate5.in[1]\n        gate5.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(or(a,not(not(c))),and(d,not(a)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = OR()\n        gate3 = NOT()\n        gate4 = AND()\n        gate5 = XOR()\n    }\n    connections {\n        c -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        a -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        a -> gate3.in[0]\n        d -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate2.out -> gate5.in[0]\n        gate4.out -> gate5.in[1]\n        gate5.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(xnor(c,b),xor(a,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c }\n    outputs { result }\n    gates {\n        gate0 = XNOR()\n        gate1 = XOR()\n        gate2 = XNOR()\n    }\n    connections {\n        c -> gate0.in[0]\n        b -> gate0.in[1]\n        a -> gate1.in[0]\n        c -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(not(a),and(c,d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = AND()\n        gate2 = AND()\n    }\n    connections {\n        a -> gate0.in[0]\n        c -> gate1.in[0]\n        d -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(or(not(not(c)),d),xor(c,d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = OR()\n        gate3 = XOR()\n        gate4 = OR()\n    }\n    connections {\n        c -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        d -> gate2.in[1]\n        c -> gate3.in[0]\n        d -> gate3.in[1]\n        gate2.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(and(a,d),xnor(not(d),b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = AND()\n        gate1 = NOT()\n        gate2 = XNOR()\n        gate3 = AND()\n    }\n    connections {\n        a -> gate0.in[0]\n        d -> gate0.in[1]\n        d -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        b -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(or(d,b),or(a,b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = OR()\n        gate1 = OR()\n        gate2 = XOR()\n    }\n    connections {\n        d -> gate0.in[0]\n        b -> gate0.in[1]\n        a -> gate1.in[0]\n        b -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(and(d,b),or(not(a),a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = AND()\n        gate1 = NOT()\n        gate2 = OR()\n        gate3 = NAND()\n    }\n    connections {\n        d -> gate0.in[0]\n        b -> gate0.in[1]\n        a -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        a -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(xnor(d,a),and(c,a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c, d }\n    outputs { result }\n    gates {\n        gate0 = XNOR()\n        gate1 = AND()\n        gate2 = XNOR()\n    }\n    connections {\n        d -> gate0.in[0]\n        a -> gate0.in[1]\n        c -> gate1.in[0]\n        a -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(and(d,not(d)),not(not(d)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = AND()\n        gate2 = NOT()\n        gate3 = NOT()\n        gate4 = OR()\n    }\n    connections {\n        d -> gate0.in[0]\n        d -> gate1.in[0]\n        gate0.out -> gate1.in[1]\n        d -> gate2.in[0]\n        gate2.out -> gate3.in[0]\n        gate1.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(and(d,not(not(a))),and(b,b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = AND()\n        gate3 = AND()\n        gate4 = XOR()\n    }\n    connections {\n        a -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        d -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        b -> gate3.in[0]\n        b -> gate3.in[1]\n        gate2.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(nand(not(d),not(not(c))),and(b,d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = NOT()\n        gate3 = NAND()\n        gate4 = AND()\n        gate5 = NAND()\n    }\n    connections {\n        d -> gate0.in[0]\n        c -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        b -> gate4.in[0]\n        d -> gate4.in[1]\n        gate3.out -> gate5.in[0]\n        gate4.out -> gate5.in[1]\n        gate5.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(xnor(d,not(a)),xnor(b,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = XNOR()\n        gate2 = XNOR()\n        gate3 = NAND()\n    }\n    connections {\n        a -> gate0.in[0]\n        d -> gate1.in[0]\n        gate0.out -> gate1.in[1]\n        b -> gate2.in[0]\n        c -> gate2.in[1]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(and(not(a),a),or(d,b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = AND()\n        gate2 = OR()\n        gate3 = OR()\n    }\n    connections {\n        a -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        a -> gate1.in[1]\n        d -> gate2.in[0]\n        b -> gate2.in[1]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(xnor(a,a),xnor(a,not(b)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b }\n    outputs { result }\n    gates {\n        gate0 = XNOR()\n        gate1 = NOT()\n        gate2 = XNOR()\n        gate3 = XOR()\n    }\n    connections {\n        a -> gate0.in[0]\n        a -> gate0.in[1]\n        b -> gate1.in[0]\n        a -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(not(b),xor(not(a),d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = XOR()\n        gate3 = AND()\n    }\n    connections {\n        b -> gate0.in[0]\n        a -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        d -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(or(d,a),xnor(c,a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c, d }\n    outputs { result }\n    gates {\n        gate0 = OR()\n        gate1 = XNOR()\n        gate2 = NAND()\n    }\n    connections {\n        d -> gate0.in[0]\n        a -> gate0.in[1]\n        c -> gate1.in[0]\n        a -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(or(not(d),b),xor(d,a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = OR()\n        gate2 = XOR()\n        gate3 = XNOR()\n    }\n    connections {\n        d -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        b -> gate1.in[1]\n        d -> gate2.in[0]\n        a -> gate2.in[1]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(not(b),or(c,b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = OR()\n        gate2 = OR()\n    }\n    connections {\n        b -> gate0.in[0]\n        c -> gate1.in[0]\n        b -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(or(c,d),and(c,not(c)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { c, d }\n    outputs { result }\n    gates {\n        gate0 = OR()\n        gate1 = NOT()\n        gate2 = AND()\n        gate3 = XNOR()\n    }\n    connections {\n        c -> gate0.in[0]\n        d -> gate0.in[1]\n        c -> gate1.in[0]\n        c -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(nand(not(b),a),not(not(b)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NAND()\n        gate2 = NOT()\n        gate3 = NOT()\n        gate4 = AND()\n    }\n    connections {\n        b -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        a -> gate1.in[1]\n        b -> gate2.in[0]\n        gate2.out -> gate3.in[0]\n        gate1.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(and(a,c),and(a,not(a)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c }\n    outputs { result }\n    gates {\n        gate0 = AND()\n        gate1 = NOT()\n        gate2 = AND()\n        gate3 = NAND()\n    }\n    connections {\n        a -> gate0.in[0]\n        c -> gate0.in[1]\n        a -> gate1.in[0]\n        a -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(xor(not(a),b),and(not(d),not(a)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = XOR()\n        gate2 = NOT()\n        gate3 = NOT()\n        gate4 = AND()\n        gate5 = AND()\n    }\n    connections {\n        a -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        b -> gate1.in[1]\n        d -> gate2.in[0]\n        a -> gate3.in[0]\n        gate2.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate1.out -> gate5.in[0]\n        gate4.out -> gate5.in[1]\n        gate5.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(xnor(d,c),and(c,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { c, d }\n    outputs { result }\n    gates {\n        gate0 = XNOR()\n        gate1 = AND()\n        gate2 = NAND()\n    }\n    connections {\n        d -> gate0.in[0]\n        c -> gate0.in[1]\n        c -> gate1.in[0]\n        c -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(nand(not(a),d),xnor(not(b),b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NAND()\n        gate2 = NOT()\n        gate3 = XNOR()\n        gate4 = NAND()\n    }\n    connections {\n        a -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        d -> gate1.in[1]\n        b -> gate2.in[0]\n        gate2.out -> gate3.in[0]\n        b -> gate3.in[1]\n        gate1.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(or(c,d),and(b,b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c, d }\n    outputs { result }\n    gates {\n        gate0 = OR()\n        gate1 = AND()\n        gate2 = XNOR()\n    }\n    connections {\n        c -> gate0.in[0]\n        d -> gate0.in[1]\n        b -> gate1.in[0]\n        b -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(nand(d,b),not(d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, d }\n    outputs { result }\n    gates {\n        gate0 = NAND()\n        gate1 = NOT()\n        gate2 = AND()\n    }\n    connections {\n        d -> gate0.in[0]\n        b -> gate0.in[1]\n        d -> gate1.in[0]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(or(a,not(not(c))),xnor(c,a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = OR()\n        gate3 = XNOR()\n        gate4 = OR()\n    }\n    connections {\n        c -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        a -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        c -> gate3.in[0]\n        a -> gate3.in[1]\n        gate2.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(or(c,a),not(b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c }\n    outputs { result }\n    gates {\n        gate0 = OR()\n        gate1 = NOT()\n        gate2 = XNOR()\n    }\n    connections {\n        c -> gate0.in[0]\n        a -> gate0.in[1]\n        b -> gate1.in[0]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(nand(d,d),nand(not(a),not(a)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, d }\n    outputs { result }\n    gates {\n        gate0 = NAND()\n        gate1 = NOT()\n        gate2 = NOT()\n        gate3 = NAND()\n        gate4 = XNOR()\n    }\n    connections {\n        d -> gate0.in[0]\n        d -> gate0.in[1]\n        a -> gate1.in[0]\n        a -> gate2.in[0]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate0.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(xnor(not(d),a),xnor(a,not(c)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = XNOR()\n        gate2 = NOT()\n        gate3 = XNOR()\n        gate4 = NAND()\n    }\n    connections {\n        d -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        a -> gate1.in[1]\n        c -> gate2.in[0]\n        a -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate1.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(nand(c,a),xnor(c,not(not(d))))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c, d }\n    outputs { result }\n    gates {\n        gate0 = NAND()\n        gate1 = NOT()\n        gate2 = NOT()\n        gate3 = XNOR()\n        gate4 = OR()\n    }\n    connections {\n        c -> gate0.in[0]\n        a -> gate0.in[1]\n        d -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        c -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate0.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(xor(b,not(not(a))),xnor(c,not(d)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = XOR()\n        gate3 = NOT()\n        gate4 = XNOR()\n        gate5 = NAND()\n    }\n    connections {\n        a -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        b -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        d -> gate3.in[0]\n        c -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate2.out -> gate5.in[0]\n        gate4.out -> gate5.in[1]\n        gate5.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(and(a,not(c)),not(a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = AND()\n        gate2 = NOT()\n        gate3 = AND()\n    }\n    connections {\n        c -> gate0.in[0]\n        a -> gate1.in[0]\n        gate0.out -> gate1.in[1]\n        a -> gate2.in[0]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(not(d),not(a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = AND()\n    }\n    connections {\n        d -> gate0.in[0]\n        a -> gate1.in[0]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(xnor(c,c),nand(d,a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c, d }\n    outputs { result }\n    gates {\n        gate0 = XNOR()\n        gate1 = NAND()\n        gate2 = XNOR()\n    }\n    connections {\n        c -> gate0.in[0]\n        c -> gate0.in[1]\n        d -> gate1.in[0]\n        a -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(not(d),not(d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = NAND()\n    }\n    connections {\n        d -> gate0.in[0]\n        d -> gate1.in[0]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(nand(b,d),not(a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = NAND()\n        gate1 = NOT()\n        gate2 = AND()\n    }\n    connections {\n        b -> gate0.in[0]\n        d -> gate0.in[1]\n        a -> gate1.in[0]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(not(a),xnor(d,a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = XNOR()\n        gate2 = XNOR()\n    }\n    connections {\n        a -> gate0.in[0]\n        d -> gate1.in[0]\n        a -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(xor(a,d),xnor(d,b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = XOR()\n        gate1 = XNOR()\n        gate2 = AND()\n    }\n    connections {\n        a -> gate0.in[0]\n        d -> gate0.in[1]\n        d -> gate1.in[0]\n        b -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(and(not(d),d),xor(b,d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = AND()\n        gate2 = XOR()\n        gate3 = XOR()\n    }\n    connections {\n        d -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        d -> gate1.in[1]\n        b -> gate2.in[0]\n        d -> gate2.in[1]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(or(c,a),xor(b,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c }\n    outputs { result }\n    gates {\n        gate0 = OR()\n        gate1 = XOR()\n        gate2 = XOR()\n    }\n    connections {\n        c -> gate0.in[0]\n        a -> gate0.in[1]\n        b -> gate1.in[0]\n        c -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(not(d),xnor(a,not(a)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = XNOR()\n        gate3 = OR()\n    }\n    connections {\n        d -> gate0.in[0]\n        a -> gate1.in[0]\n        a -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(xor(not(d),c),or(c,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = XOR()\n        gate2 = OR()\n        gate3 = OR()\n    }\n    connections {\n        d -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        c -> gate1.in[1]\n        c -> gate2.in[0]\n        c -> gate2.in[1]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(xor(b,d),xor(c,not(c)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c, d }\n    outputs { result }\n    gates {\n        gate0 = XOR()\n        gate1 = NOT()\n        gate2 = XOR()\n        gate3 = NAND()\n    }\n    connections {\n        b -> gate0.in[0]\n        d -> gate0.in[1]\n        c -> gate1.in[0]\n        c -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(or(not(c),d),and(a,not(b)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = OR()\n        gate2 = NOT()\n        gate3 = AND()\n        gate4 = NAND()\n    }\n    connections {\n        c -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        d -> gate1.in[1]\n        b -> gate2.in[0]\n        a -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate1.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(xor(d,not(not(c))),not(b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = XOR()\n        gate3 = NOT()\n        gate4 = OR()\n    }\n    connections {\n        c -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        d -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        b -> gate3.in[0]\n        gate2.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(or(a,not(b)),and(not(c),b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = OR()\n        gate2 = NOT()\n        gate3 = AND()\n        gate4 = OR()\n    }\n    connections {\n        b -> gate0.in[0]\n        a -> gate1.in[0]\n        gate0.out -> gate1.in[1]\n        c -> gate2.in[0]\n        gate2.out -> gate3.in[0]\n        b -> gate3.in[1]\n        gate1.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(not(not(d)),or(a,not(not(a))))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = NOT()\n        gate3 = NOT()\n        gate4 = OR()\n        gate5 = XNOR()\n    }\n    connections {\n        d -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        a -> gate2.in[0]\n        gate2.out -> gate3.in[0]\n        a -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate1.out -> gate5.in[0]\n        gate4.out -> gate5.in[1]\n        gate5.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(xnor(d,b),and(not(c),b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c, d }\n    outputs { result }\n    gates {\n        gate0 = XNOR()\n        gate1 = NOT()\n        gate2 = AND()\n        gate3 = XOR()\n    }\n    connections {\n        d -> gate0.in[0]\n        b -> gate0.in[1]\n        c -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        b -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(xor(a,c),not(a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c }\n    outputs { result }\n    gates {\n        gate0 = XOR()\n        gate1 = NOT()\n        gate2 = XNOR()\n    }\n    connections {\n        a -> gate0.in[0]\n        c -> gate0.in[1]\n        a -> gate1.in[0]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(xor(a,a),and(a,not(not(b))))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b }\n    outputs { result }\n    gates {\n        gate0 = XOR()\n        gate1 = NOT()\n        gate2 = NOT()\n        gate3 = AND()\n        gate4 = XOR()\n    }\n    connections {\n        a -> gate0.in[0]\n        a -> gate0.in[1]\n        b -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        a -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate0.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(not(a),xnor(c,not(not(d))))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = NOT()\n        gate3 = XNOR()\n        gate4 = NAND()\n    }\n    connections {\n        a -> gate0.in[0]\n        d -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        c -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate0.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(xnor(b,d),or(not(c),b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c, d }\n    outputs { result }\n    gates {\n        gate0 = XNOR()\n        gate1 = NOT()\n        gate2 = OR()\n        gate3 = XNOR()\n    }\n    connections {\n        b -> gate0.in[0]\n        d -> gate0.in[1]\n        c -> gate1.in[0]\n        gate1.out -> gate2.in[0]\n        b -> gate2.in[1]\n        gate0.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(or(not(b),c),not(b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = OR()\n        gate2 = NOT()\n        gate3 = AND()\n    }\n    connections {\n        b -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        c -> gate1.in[1]\n        b -> gate2.in[0]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(xor(d,a),and(b,a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = XOR()\n        gate1 = AND()\n        gate2 = AND()\n    }\n    connections {\n        d -> gate0.in[0]\n        a -> gate0.in[1]\n        b -> gate1.in[0]\n        a -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(not(a),and(a,b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = AND()\n        gate2 = XNOR()\n    }\n    connections {\n        a -> gate0.in[0]\n        a -> gate1.in[0]\n        b -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(xor(c,b),or(c,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c }\n    outputs { result }\n    gates {\n        gate0 = XOR()\n        gate1 = OR()\n        gate2 = XNOR()\n    }\n    connections {\n        c -> gate0.in[0]\n        b -> gate0.in[1]\n        c -> gate1.in[0]\n        c -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(not(a),and(c,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = AND()\n        gate2 = OR()\n    }\n    connections {\n        a -> gate0.in[0]\n        c -> gate1.in[0]\n        c -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(xnor(b,d),xor(a,a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, d }\n    outputs { result }\n    gates {\n        gate0 = XNOR()\n        gate1 = XOR()\n        gate2 = AND()\n    }\n    connections {\n        b -> gate0.in[0]\n        d -> gate0.in[1]\n        a -> gate1.in[0]\n        a -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(xor(c,a),not(b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c }\n    outputs { result }\n    gates {\n        gate0 = XOR()\n        gate1 = NOT()\n        gate2 = AND()\n    }\n    connections {\n        c -> gate0.in[0]\n        a -> gate0.in[1]\n        b -> gate1.in[0]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(not(c),xor(c,a))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = XOR()\n        gate2 = XOR()\n    }\n    connections {\n        c -> gate0.in[0]\n        c -> gate1.in[0]\n        a -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(or(d,not(not(c))),or(b,not(a)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = OR()\n        gate3 = NOT()\n        gate4 = OR()\n        gate5 = AND()\n    }\n    connections {\n        c -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        d -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        a -> gate3.in[0]\n        b -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate2.out -> gate5.in[0]\n        gate4.out -> gate5.in[1]\n        gate5.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(or(b,not(d)),and(c,not(d)))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = OR()\n        gate2 = NOT()\n        gate3 = AND()\n        gate4 = AND()\n    }\n    connections {\n        d -> gate0.in[0]\n        b -> gate1.in[0]\n        gate0.out -> gate1.in[1]\n        d -> gate2.in[0]\n        c -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate1.out -> gate4.in[0]\n        gate3.out -> gate4.in[1]\n        gate4.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xnor(nand(not(b),b),or(b,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NAND()\n        gate2 = OR()\n        gate3 = XNOR()\n    }\n    connections {\n        b -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        b -> gate1.in[1]\n        b -> gate2.in[0]\n        c -> gate2.in[1]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "or(and(d,b),not(d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b, d }\n    outputs { result }\n    gates {\n        gate0 = AND()\n        gate1 = NOT()\n        gate2 = OR()\n    }\n    connections {\n        d -> gate0.in[0]\n        b -> gate0.in[1]\n        d -> gate1.in[0]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "nand(not(not(b)),xor(b,b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { b }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = NOT()\n        gate2 = XOR()\n        gate3 = NAND()\n    }\n    connections {\n        b -> gate0.in[0]\n        gate0.out -> gate1.in[0]\n        b -> gate2.in[0]\n        b -> gate2.in[1]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(or(c,not(a)),nand(b,b))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, b, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = OR()\n        gate2 = NAND()\n        gate3 = AND()\n    }\n    connections {\n        a -> gate0.in[0]\n        c -> gate1.in[0]\n        gate0.out -> gate1.in[1]\n        b -> gate2.in[0]\n        b -> gate2.in[1]\n        gate1.out -> gate3.in[0]\n        gate2.out -> gate3.in[1]\n        gate3.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "and(not(a),xor(a,c))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, c }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = XOR()\n        gate2 = AND()\n    }\n    connections {\n        a -> gate0.in[0]\n        a -> gate1.in[0]\n        c -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  },
+  {
+    "instruction": "Convert the logical expression into DSL",
+    "input": "xor(not(d),and(a,d))",
+    "output": "circuit SynthesizedCircuit {\n    inputs { a, d }\n    outputs { result }\n    gates {\n        gate0 = NOT()\n        gate1 = AND()\n        gate2 = XOR()\n    }\n    connections {\n        d -> gate0.in[0]\n        a -> gate1.in[0]\n        d -> gate1.in[1]\n        gate0.out -> gate2.in[0]\n        gate1.out -> gate2.in[1]\n        gate2.out -> result\n    }\n}\n\n"
+  }
+]
